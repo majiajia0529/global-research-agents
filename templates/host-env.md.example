@@ -1,0 +1,20 @@
+---
+trigger: model_decision
+description: "Per-server local hardware, scheduler, environment tools, network access, and read-only shared public data root paths. Read before checking host resources, querying existing public datasets, installing software, or submitting jobs."
+---
+
+# 本机服务器环境配置（模板）
+
+> 使用说明：将本文件复制为 `rules/host-env.md` 后按当前机器填写。`rules/host-env.md` 已列入 `.gitignore`，不会随版本控制仓库同步，避免不同服务器的路径互相覆盖。本文件严禁写入具体研究项目的数据路径、样本信息或结论。
+
+- **主机标识**：请填写（例如：工作站甲 / 高性能计算集群乙）
+- **节点类型**：请填写（独享服务器 / 共享登录节点与计算节点）
+- **外部网络访问**：请填写（可联网 / 仅受限白名单 / 无法联网）
+- **作业调度系统**：请填写（无 / Slurm / PBS 等；若有，注明常用分区与单作业时长/内存限制）
+- **共享公共数据盘只读查询路径**（仅只读查找，严禁写入）：
+  - 请填写（例如：`/shared/public_data/genomes`）
+  - 请填写（例如：`/shared/public_data/geo_mirror`）
+- **推荐的独立软件环境工具**：请填写（例如：Conda、Mamba、Pixi、Apptainer、Python 虚拟环境或系统模块加载命令）
+- **允许放置项目独立环境与大体积缓存的位置**（禁止写入系统目录）：请填写
+- **中文字体已安装情况备注**（供绘图与演示文稿检查参考）：请填写（待检查 / 已有 Noto Sans CJK 等）
+- **无图形界面沙箱备注**：若当前 Linux 服务器不支持命令沙箱，Antigravity 会自动回退为人工审批模式。

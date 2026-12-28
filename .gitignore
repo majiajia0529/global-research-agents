@@ -1,0 +1,20 @@
+# 每台服务器独有的本机环境配置（禁止同步到其他机器，防止路径互相覆盖）
+rules/host-env.md
+rules/*.local.md
+
+# 安装脚本产生的备份与临时文件
+*.bak
+*.bak.*
+*.tmp
+*.swp
+*~
+.DS_Store
+
+# 严禁将任何科研项目数据或产物误提交到全局智能体仓库
+data/
+00_plan/
+01_literature/
+02_execution/
+03_records/
+04_presentation/
+05_archive/
