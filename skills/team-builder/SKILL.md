@@ -1,6 +1,6 @@
 ---
 name: team-builder
-description: Dynamically designs and launches a project-isolated exploratory research team combining the 10 reusable global agents with on-demand domain specialists (via define_subagent or project-local .agents/agents/). Invoke via /team-builder when starting or pivoting an open-ended project.
+description: Dynamically designs and launches a project-isolated exploratory research team combining the 11 reusable global agents with on-demand domain specialists (via define_subagent or project-local .agents/agents/). Invoke via /team-builder when starting or pivoting an open-ended project.
 ---
 
 # 动态探索式研究组队流程
@@ -12,10 +12,10 @@ description: Dynamically designs and launches a project-isolated exploratory res
    - 检查当前项目目录结构、已有文件、报告或压缩包清单（不修改原文件）。
    - 若涉及远程服务器，读取本机配置 `rules/host-env.md`（若存在），核查硬件资源、作业调度系统与外部网络状态。
 2. **明确目标与缺口（先对齐、后执行）**：
-   - 若研究目的、数据范围、预期产物或算力限制仍不明确，停下来用平实中文复述理解、默认假设、步骤概要及最多 3 个关键问题等待用户确认。
+   - 若研究目的、数据范围、预期产物或算力限制仍不明确，可优先交由 `prompt-refiner` 规范化需求并提出补充问题（不超过 3 个），或停下来用平实中文复述理解、默认假设、步骤概要及最多 3 个关键问题等待用户确认。
 3. **复用通用底座 + 动态派生领域专家**：
-   - 按阶段复用全局的 10 个通用智能体：
-     - 规划与文献：`research-planner`、`literature-data-manager`、`method-critic`
+   - 按阶段复用全局的 11 个通用智能体：
+     - 需求规范化与规划调研：`prompt-refiner`、`research-planner`、`literature-data-manager`、`method-critic`
      - 执行协调与保障：`execution-orchestrator`、`env-deployer`、`data-analyst`、`acceptance-auditor`、`project-recorder`
      - 呈现与收尾：`result-presenter`、`project-archiver`
    - 针对本项目的特定学科需求，设计互斥且不重叠的领域专家角色：

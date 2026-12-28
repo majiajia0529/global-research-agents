@@ -17,7 +17,8 @@ global-research-agents/
 │   └── user-preferences.md           # 独立个人风格偏好（随时可调，不含任何项目信息）
 ├── templates/
 │   └── host-env.md.example           # 每台服务器独立配置模板（复制为 rules/host-env.md，不入库）
-├── agents/                           # 10 个通用智能体（目录唯一归属，无跨项目记忆）
+├── agents/                           # 11 个通用智能体（目录唯一归属，无跨项目记忆）
+│   ├── prompt-refiner.md             # 0. 需求规范化与信息补全智能体（纯只读，可选为主智能体）
 │   ├── research-planner.md           # 1. 研究方案制定智能体（可选为主智能体）
 │   ├── literature-data-manager.md    # 2. 文献与公共数据管理智能体（可选为主智能体）
 │   ├── method-critic.md              # 3. 独立方法学审查智能体（严格纯只读，无命令工具）
@@ -43,6 +44,7 @@ global-research-agents/
 
 | 智能体 | 可作为主智能体 | 工具限制 | 默认模型 | 核心职责 |
 | --- | :---: | --- | --- | --- |
+| `prompt-refiner` | 是 | `read_file`, `send_message`（**纯只读**） | `inherit` | 规范化模糊/开放式需求表述并提出最多 3 个补充问题（不编造细节） |
 | `research-planner` | 是 | 默认完整工具集 | `inherit` | 需求对齐、受控检查压缩包、制定多套方案与两份独立交付文件 |
 | `literature-data-manager` | 是 | 默认完整工具集 | `inherit` | 单篇文献独立子目录、手动文献规范化、增量更新、下载清单审批 |
 | `method-critic` | 否 | `read_file`, `send_message`（**纯只读**） | `inherit` | 移交前方案科学审查、终稿因果与表述规范复核 |

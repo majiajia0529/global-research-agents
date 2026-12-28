@@ -12,6 +12,17 @@
 
 ---
 
+## v1.1.0 — 2026-12-28
+- **修改文件**：新增 `agents/prompt-refiner.md`；更新 `AGENTS.md`（第 2 节）、`skills/team-builder/SKILL.md`、`install.sh`（完成摘要）、`README.md`、`tests/regression-checklist.md` 及 `CHANGELOG.md`。
+- **修改原因**：在用户提出新的模糊或开放式需求时，增加专门的纯只读规范化与补充提问角色，避免主智能体重复追问或擅自补全未确认信息。
+- **具体变更摘要**：
+  - 新增第 11 个通用智能体 `prompt-refiner`（严格纯只读：`read_file` 与 `send_message`，可作为主智能体直接选中或按需委派）；
+  - 在 `AGENTS.md` 第 2 节增加需求规范化协同条款，明确跳过简短确认、选择回复与明确放行指令；
+  - 在 `tests/regression-checklist.md` 增加针对 `prompt-refiner` 的脱敏回归自检用例。
+- **回归验证情况**：已通过 YAML 前置元数据、工具名白名单、规则文件 24 千字节上限校验及软链接更新检查。
+
+---
+
 ## v1.0.0 — 2026-12-28
 - **修改文件**：全部初始套件文件（`AGENTS.md`、`rules/user-preferences.md`、`templates/host-env.md.example`、`agents/*.md` 共 10 个、`skills/team-builder/SKILL.md`、`tests/regression-checklist.md`、`install.sh`、`README.md`、`.gitignore`）。
 - **修改原因**：建立面向本地电脑与远程 Linux 服务器的跨项目无状态、零记忆污染、探索式科研多智能体全局底座。

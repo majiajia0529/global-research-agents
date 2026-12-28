@@ -153,7 +153,7 @@ else
   echo "Done. Installed:"
   echo "  - Core rules:   AGENTS.md"
   echo "  - Preferences:  rules/user-preferences.md"
-  echo "  - Agents (10):  research-planner, literature-data-manager, method-critic,"
+  echo "  - Agents (11):  prompt-refiner, research-planner, literature-data-manager, method-critic,"
   echo "                  execution-orchestrator, env-deployer, data-analyst,"
   echo "                  acceptance-auditor, project-recorder, result-presenter, project-archiver"
   echo "  - Skill:        /team-builder"
