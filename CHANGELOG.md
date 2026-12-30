@@ -12,6 +12,18 @@
 
 ---
 
+## v1.2.0 — 2026-12-30
+- **修改文件**：新增 `agents/agent-builder.md`；更新 `agents/execution-orchestrator.md`、`agents/data-analyst.md`、`agents/acceptance-auditor.md`、`agents/project-recorder.md`、`agents/project-archiver.md`、`skills/team-builder/SKILL.md`、`install.sh`（完成摘要）、`README.md`、`tests/regression-checklist.md` 及 `CHANGELOG.md`。
+- **修改原因**：支持在《执行方案书》批准后按需规范化构建个性化领域智能体，同时保证目录隔离、不重复造角色、不绕过审查与验收门禁，并将不需要升格为通用的临时智能体存档至当前项目供后续调用。
+- **具体变更摘要**：
+  - 新增第 12 个通用智能体 `agent-builder`（仅写入当前项目 `.agents/agents/` 与 `02_execution/specialists_archive/`，禁止写入全局配置，禁止递归派生，构建与正式执行分离）；
+  - `execution-orchestrator` 增加第 5 类可选任务单（仅在满足 3 项触发条件之一时派发），统一将个性化角色修订计入 3 次工程重试上限，科学回退时一并归档 `02_execution/work/specialists/` 并停用旧角色；
+  - `data-analyst`、`acceptance-auditor`、`project-recorder` 与 `project-archiver` 同步补齐 `specialists/` 隔离交接、产物验收、修订记录及非升格临时/固化角色在 `05_archive/project_agents/` 的永久项目内存档与重新调用指南；
+  - `tests/regression-checklist.md` 新增用例 8 验证 `agent-builder` 的防重、增量提问、禁改科学方案与项目内存档约束。
+- **回归验证情况**：已通过全部 12 个智能体的前置元数据、工具名白名单、规则体积上限校验及软链接更新检查。
+
+---
+
 ## v1.1.0 — 2026-12-28
 - **修改文件**：新增 `agents/prompt-refiner.md`；更新 `AGENTS.md`（第 2 节）、`skills/team-builder/SKILL.md`、`install.sh`（完成摘要）、`README.md`、`tests/regression-checklist.md` 及 `CHANGELOG.md`。
 - **修改原因**：在用户提出新的模糊或开放式需求时，增加专门的纯只读规范化与补充提问角色，避免主智能体重复追问或擅自补全未确认信息。
