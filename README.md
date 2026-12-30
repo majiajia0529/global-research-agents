@@ -17,7 +17,7 @@ global-research-agents/
 │   └── user-preferences.md           # 独立个人风格偏好（随时可调，不含任何项目信息）
 ├── templates/
 │   └── host-env.md.example           # 每台服务器独立配置模板（复制为 rules/host-env.md，不入库）
-├── agents/                           # 12 个通用智能体（目录唯一归属，无跨项目记忆）
+├── agents/                           # 13 个通用智能体（目录唯一归属，无跨项目记忆）
 │   ├── prompt-refiner.md             # 0. 需求规范化与信息补全智能体（纯只读，可选为主智能体）
 │   ├── research-planner.md           # 1. 研究方案制定智能体（可选为主智能体）
 │   ├── literature-data-manager.md    # 2. 文献与公共数据管理智能体（可选为主智能体）
@@ -29,7 +29,8 @@ global-research-agents/
 │   ├── acceptance-auditor.md         # 8. 通用验收智能体（只读文件 + 沙箱轻量校验命令）
 │   ├── project-recorder.md           # 9. 通用项目记录智能体（维护路径映射登记表）
 │   ├── result-presenter.md           # 10. 通用汇总与结果呈现智能体
-│   └── project-archiver.md           # 11. 通用项目归档与技能提炼智能体
+│   ├── project-archiver.md           # 11. 通用项目归档与技能提炼智能体
+│   └── team-optimizer.md             # 12. 智能体团队迭代优化智能体（可选为主智能体，仅写 06_optimization/）
 ├── skills/
 │   └── team-builder/
 │       └── SKILL.md                  # /team-builder 立项初期动态探索组队技能
@@ -57,6 +58,7 @@ global-research-agents/
 | `project-recorder` | 否 | 默认完整工具集 | `inherit` | 唯一写入 `03_records/`，维护总日志、角色修订与《项目路径映射登记表》 |
 | `result-presenter` | 否 | 默认完整工具集 | `inherit` | GitHub 技能只读预览、可编辑 SVG、不低于 300 DPI PNG、简洁清晰 PPT |
 | `project-archiver` | 否 | 默认完整工具集 | `inherit` | 终期三层分流归档、项目专属/临时角色封存、脱敏方法与通用技能草案 |
+| `team-optimizer` | 是 | 默认完整工具集 | `inherit` | 仅写 `06_optimization/`：中期/收尾缺陷分流、防过拟合、脱敏全局修订草案与回归用例 |
 
 > 全部智能体默认 `model: inherit`，在任何账号层级下均可正常启动。如配额充足，可在审查类智能体（如 `method-critic`）按需改为 `model: pro`，在基础检索类按需改为 `model: flash`。
 
@@ -119,6 +121,7 @@ cd ~/global-research-agents
 ├── 04_presentation/                      # 图文报告、SVG/PNG 原图、PPT、数据结果清单、绘图脚本
 ├── 05_archive/                           # project-archiver 唯一写入（终期索引、脱敏方法与技能草案）
 │   └── project_agents/                   # 仅在本项目留存的临时与固化智能体及重新调用指南
+├── 06_optimization/                      # team-optimizer 唯一写入（问题分流、脱敏修订草案与回归用例）
 └── .agents/
     ├── agents/                           # 当前项目活跃的固化型个性化智能体（不进全局）
     └── skills/                           # 本项目专属绘图技能定制（不影响全局）

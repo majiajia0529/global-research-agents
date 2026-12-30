@@ -12,6 +12,18 @@
 
 ---
 
+## v1.3.0 — 2026-12-30
+- **修改文件**：新增 `agents/team-optimizer.md`；更新 `agents/agent-builder.md`、`agents/project-archiver.md`、`agents/project-recorder.md`、`skills/team-builder/SKILL.md`、`.gitignore`、`install.sh`、`README.md`、`tests/regression-checklist.md` 及 `CHANGELOG.md`。
+- **修改原因**：增加专门的智能体团队迭代优化角色，在项目中期或收尾时基于客观记录分流缺陷、防止将科学问题或单项目特例误写入全局配置，并以脱敏草案形式规范化演进。
+- **具体变更摘要**：
+  - 新增第 13 个通用智能体 `team-optimizer`（仅写入当前项目 `06_optimization/`，禁止直接改写 `~/.gemini/config/`、全局仓库或活跃 `.agents/agents/`）；
+  - 区分项目中期模式（仅向 `agent-builder` 提交项目内个性化角色修补建议，计入 3 次工程重试上限；全局缺陷仅留草案）与收尾模式（去重汇总并生成脱敏修订草案、规则体积检查、回归用例草案与回退说明）；
+  - 增加防过拟合分流（排除科学/数据问题、服务器环境问题与单项目特例）与防自改守卫（涉及核心底线、审查验收门禁、权限或本智能体自身的改动须标注高风险并先经 `method-critic` 只读核查）；
+  - 同步更新 `project-archiver`（移交全局缺陷至 `team-optimizer`）、`agent-builder`（区分项目内修补与全局草案，更新总数至 13）、`project-recorder`（登记 `06_optimization/`）、`.gitignore`（忽略 `06_optimization/`）、`install.sh`（修正过时注释并更新安装摘要）、`README.md` 及 `tests/regression-checklist.md`（新增用例 9）。
+- **回归验证情况**：已通过全部 13 个智能体的前置元数据、工具名白名单、规则体积上限校验及软链接更新检查。
+
+---
+
 ## v1.2.0 — 2026-12-30
 - **修改文件**：新增 `agents/agent-builder.md`；更新 `agents/execution-orchestrator.md`、`agents/data-analyst.md`、`agents/acceptance-auditor.md`、`agents/project-recorder.md`、`agents/project-archiver.md`、`skills/team-builder/SKILL.md`、`install.sh`（完成摘要）、`README.md`、`tests/regression-checklist.md` 及 `CHANGELOG.md`。
 - **修改原因**：支持在《执行方案书》批准后按需规范化构建个性化领域智能体，同时保证目录隔离、不重复造角色、不绕过审查与验收门禁，并将不需要升格为通用的临时智能体存档至当前项目供后续调用。

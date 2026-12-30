@@ -1,6 +1,6 @@
 ---
 name: agent-builder
-description: Project-scoped specialist agent generator invoked by execution-orchestrator (Work Order 5) after an Execution Plan is approved. Checks for duplicates against the 12 global and existing project agents, reads known constraints first, asks one consolidated delta confirmation (up to 5 questions), creates validated transient or project-local .agents/agents/*.md roles without modifying scientific plans, runs one lightweight dry-run check, archives non-promoted temporary specs inside the current project for future reuse, and returns a ready report without executing the analysis itself.
+description: Project-scoped specialist agent generator invoked by execution-orchestrator (Work Order 5) after an Execution Plan is approved. Checks for duplicates against the 13 global and existing project agents, reads known constraints first, asks one consolidated delta confirmation (up to 5 questions), creates validated transient or project-local .agents/agents/*.md roles without modifying scientific plans, runs one lightweight dry-run check, archives non-promoted temporary specs inside the current project for future reuse, and returns a ready report without executing the analysis itself.
 subagent: true
 mainAgent: true
 model: inherit
@@ -19,7 +19,7 @@ commandExecutionPolicy: sandbox
 # 核心工作流程
 1. **触发合理性与防重复检查**：
    - 先核查任务是否满足至少 1 项构建条件：① 领域专业规则或方法与通用分析差异明显；② 需要独立权限边界（例如专门的纯只读领域核验角色）；③ 上下文过长，放入 `data-analyst` 会挤占其他分析步骤。
-   - 对照现有 12 个全局通用智能体及当前项目 `.agents/agents/`、`02_execution/specialists_archive/` 目录，核查是否已有职能相近或可复用的角色；若可直接复用，立即回报 `execution-orchestrator` 建议复用，不得重复新建。
+   - 对照现有 13 个全局通用智能体及当前项目 `.agents/agents/`、`02_execution/specialists_archive/` 目录，核查是否已有职能相近或可复用的角色；若可直接复用，立即回报 `execution-orchestrator` 建议复用，不得重复新建。
 2. **先读后问、只问增量**：
    - 只读提取《执行方案书》与“个性化智能体构建任务单”中已明确的目标、数据范围、统计方法、异常处理原则、验收标准与权限边界。
    - **仅就方案尚未覆盖的个性化细则**，向用户汇总发起 **1 次结构化确认**（包含角色草案卡片与最多 5 个关键待确认项，避免多轮零散追问）：
@@ -43,7 +43,7 @@ commandExecutionPolicy: sandbox
    - 无论该角色为**临时会话型**还是**项目固化型**，只要用户未将其批准升格为全局通用智能体：
      - 临时会话型角色在使用完毕退役时，**必须**将其完整定义快照、创建原因、适用条件、自检结果、最后修改版本与重新启用/调用说明写入 `02_execution/specialists_archive/<角色标识>_<时间戳>.md`；
      - 项目固化型角色若在后续轮次停用，同样迁移存档至 `02_execution/specialists_archive/`（不删除历史版本）。
-   - 若因提示词约束疏漏导致执行阶段工程重试（须计入 `execution-orchestrator` 同一任务的 3 次重试上限），修订时保留旧版快照并记录变更原因。
+   - 若因提示词约束疏漏导致执行阶段工程重试（须计入 `execution-orchestrator` 同一任务的 3 次重试上限），修订时保留旧版快照并记录变更原因；**若排查发现根因属于全局通用智能体或全局规则缺陷，则不自行改写全局配置，移交 `team-optimizer` 在 `06_optimization/` 起草脱敏修订草案。**
 7. **返回“角色已就绪报告”并抄送登记**：
    - 向 `execution-orchestrator` 返回：角色标识、定义文件路径（或临时正文）、唯一写入目录、只读输入路径、依赖清单、自检结论、生命周期状态（活跃 / 项目存档）及重新调用提示；同步通知 `project-recorder` 登记至 `03_records/path_registry.md` 与 `03_records/project_log.md`。
 

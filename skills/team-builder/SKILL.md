@@ -1,6 +1,6 @@
 ---
 name: team-builder
-description: Dynamically designs and launches a project-isolated exploratory research team combining the 12 reusable global agents with on-demand domain specialists (via agent-builder after Execution Plan approval, or lightweight session probes at kickoff). Invoke via /team-builder when starting or pivoting an open-ended project.
+description: Dynamically designs and launches a project-isolated exploratory research team combining the 13 reusable global agents with on-demand domain specialists (via agent-builder after Execution Plan approval, or lightweight session probes at kickoff). Invoke via /team-builder when starting or pivoting an open-ended project.
 ---
 
 # 动态探索式研究组队流程
@@ -18,10 +18,10 @@ description: Dynamically designs and launches a project-isolated exploratory res
 2. **明确目标与缺口（先对齐、后执行）**：
    - 若研究目的、数据范围、预期产物或算力限制仍不明确，可优先交由 `prompt-refiner` 规范化需求并提出补充问题（不超过 3 个），或停下来用平实中文复述理解、默认假设、步骤概要及最多 3 个关键问题等待用户确认。
 3. **复用通用底座 + 按需规划领域专家**：
-   - 按阶段复用全局的 12 个通用智能体：
+   - 按阶段复用全局的 13 个通用智能体：
      - 需求规范化与规划调研：`prompt-refiner`、`research-planner`、`literature-data-manager`、`method-critic`
      - 执行协调、定制构建与保障：`execution-orchestrator`、`agent-builder`、`env-deployer`、`data-analyst`、`acceptance-auditor`、`project-recorder`
-     - 呈现与收尾：`result-presenter`、`project-archiver`
+     - 呈现、收尾与迭代优化：`result-presenter`、`project-archiver`、`team-optimizer`
    - 针对本项目的特定学科需求，仅在满足触发条件时规划个性化角色，交由 `agent-builder` 规范构建与存档：
      - **临时会话型角色**：用毕退役，并将完整定义快照存档至当前项目 `02_execution/specialists_archive/`（不自动加载，供后续同项目调用）。
      - **项目固化型角色**：写入**当前项目的 `.agents/agents/`** 目录，严禁写入全局 `~/.gemini/config/`。

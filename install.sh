@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Deploy finalized global research rules, preferences, 10 agents, and skills into ~/.gemini/config/.
+# Deploy finalized global research rules, preferences, 13 agents, and skills into ~/.gemini/config/.
 # Default mode uses symlinks so `git pull` keeps local machines and remote servers in sync.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -115,7 +115,7 @@ run_action() {
     "$fn" "$rule_file" "${TARGET_ROOT}/rules/$(basename "$rule_file")"
   done
 
-  # 3. Ten general agents
+  # 3. Thirteen general agents
   for agent_file in "${SCRIPT_DIR}"/agents/*.md; do
     [[ -f "$agent_file" ]] || continue
     "$fn" "$agent_file" "${TARGET_ROOT}/agents/$(basename "$agent_file")"
@@ -153,9 +153,10 @@ else
   echo "Done. Installed:"
   echo "  - Core rules:   AGENTS.md"
   echo "  - Preferences:  rules/user-preferences.md"
-  echo "  - Agents (12):  prompt-refiner, research-planner, literature-data-manager, method-critic,"
+  echo "  - Agents (13):  prompt-refiner, research-planner, literature-data-manager, method-critic,"
   echo "                  execution-orchestrator, agent-builder, env-deployer, data-analyst,"
-  echo "                  acceptance-auditor, project-recorder, result-presenter, project-archiver"
+  echo "                  acceptance-auditor, project-recorder, result-presenter, project-archiver,"
+  echo "                  team-optimizer"
   echo "  - Skill:        /team-builder"
   echo ""
   echo "Notes:"
