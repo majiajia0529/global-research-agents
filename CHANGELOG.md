@@ -12,6 +12,19 @@
 
 ---
 
+## v1.3.1 — 2026-12-30
+- **修改文件**：`AGENTS.md`（第 8 节）、`agents/method-critic.md`、`agents/execution-orchestrator.md`、`agents/project-recorder.md`、`tests/regression-checklist.md` 及 `CHANGELOG.md`。
+- **修改原因**：补齐 `team-optimizer` 与全局底线规则、独立方法学审查、执行协调触发以及结构化缺陷记录之间的跨角色联动闭环。
+- **具体变更摘要**：
+  - `AGENTS.md` 第 8 节：明确全局优化修订草案可交由 `team-optimizer` 产出，并写入高风险修订须先经 `method-critic` 只读核查的底线；
+  - `method-critic.md`：新增“阶段三：高风险全局修订草案只读核查（按需）”，保持严格纯只读权限（`read_file`、`send_message`）；
+  - `execution-orchestrator.md`：在工程迭代达到 3 次上限或出现重复跨角色缺陷时，补充委派 `team-optimizer`（项目中期模式）诊断起草的衔接条款（严禁任务中途直接改动全局配置）；
+  - `project-recorder.md`：在 `failures_and_negatives.md` 中补充结构化缺陷观察条目要素（发生阶段、涉及角色、问题类别、证据文件路径、临时处理方式）；
+  - `tests/regression-checklist.md`：在用例 9 中补充 `method-critic` 阶段三只读核查的验证点。
+- **回归验证情况**：已通过规则 24 千字节体积上限、全部 13 个智能体的前置元数据与工具白名单检查，以及软链接一致性检查。
+
+---
+
 ## v1.3.0 — 2026-12-30
 - **修改文件**：新增 `agents/team-optimizer.md`；更新 `agents/agent-builder.md`、`agents/project-archiver.md`、`agents/project-recorder.md`、`skills/team-builder/SKILL.md`、`.gitignore`、`install.sh`、`README.md`、`tests/regression-checklist.md` 及 `CHANGELOG.md`。
 - **修改原因**：增加专门的智能体团队迭代优化角色，在项目中期或收尾时基于客观记录分流缺陷、防止将科学问题或单项目特例误写入全局配置，并以脱敏草案形式规范化演进。
