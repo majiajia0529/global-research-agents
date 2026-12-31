@@ -157,7 +157,7 @@ else
   echo "                  execution-orchestrator, agent-builder, env-deployer, data-analyst,"
   echo "                  acceptance-auditor, project-recorder, result-presenter, project-archiver,"
   echo "                  team-optimizer"
-  echo "  - Skill:        /team-builder"
+  echo "  - Skills (3):   /team-builder, /design-interview, /skill-discovery"
   echo ""
   echo "Notes:"
   echo "  - On older Linux/HPC hosts without sandbox support, CLI automatically falls back to request-review."

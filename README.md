@@ -32,8 +32,12 @@ global-research-agents/
 │   ├── project-archiver.md           # 11. 通用项目归档与技能提炼智能体
 │   └── team-optimizer.md             # 12. 智能体团队迭代优化智能体（可选为主智能体，仅写 06_optimization/）
 ├── skills/
-│   └── team-builder/
-│       └── SKILL.md                  # /team-builder 立项初期动态探索组队技能
+│   ├── team-builder/
+│   │   └── SKILL.md                  # /team-builder 立项初期动态探索组队技能
+│   ├── design-interview/
+│   │   └── SKILL.md                  # /design-interview 等效 /grill-me 纯只读逐项设计追问技能
+│   └── skill-discovery/
+│       └── SKILL.md                  # /skill-discovery 技能发现、调用提醒、双重安全审查与增量融合规范
 └── tests/
     └── regression-checklist.md       # 脱敏回归自检用例清单（修改规则或智能体后核验）
 ```
@@ -46,19 +50,19 @@ global-research-agents/
 
 | 智能体 | 可作为主智能体 | 工具限制 | 默认模型 | 核心职责 |
 | --- | :---: | --- | --- | --- |
-| `prompt-refiner` | 是 | `read_file`, `send_message`（**纯只读**） | `inherit` | 规范化模糊/开放式需求表述并提出最多 3 个补充问题（不编造细节） |
-| `research-planner` | 是 | 默认完整工具集 | `inherit` | 需求对齐、受控检查压缩包、制定多套方案与两份独立交付文件 |
-| `literature-data-manager` | 是 | 默认完整工具集 | `inherit` | 单篇文献独立子目录、手动文献规范化、增量更新、下载清单审批 |
-| `method-critic` | 否 | `read_file`, `send_message`（**纯只读**） | `inherit` | 移交前方案科学审查、终稿因果与表述规范复核 |
-| `execution-orchestrator` | 是 | 默认完整工具集 | `inherit` | 拆解 4+1 份任务单、工程重试（最多 3 次）、科学回退归档、封装数据包 |
-| `agent-builder` | 是 | 默认完整工具集 | `inherit` | 接收第 5 类任务单：防重、只问增量、生成并干运行自检个性化智能体、存档临时角色 |
-| `env-deployer` | 否 | 默认完整工具集 | `inherit` | 独立环境部署、中文字体与绘图依赖核验、第三方绘图技能安全审查 |
-| `data-analyst` | 否 | 默认完整工具集 | `inherit` | 仅写工作目录、小样本测试先行、固定随机种子、反静默清洗 |
-| `acceptance-auditor` | 否 | `read_file`, `run_command`, `send_message` | `inherit` | 执行合规验收（含个性化角色产物）、终稿数值原图一致性与 SVG/PNG 技术核验 |
-| `project-recorder` | 否 | 默认完整工具集 | `inherit` | 唯一写入 `03_records/`，维护总日志、角色修订与《项目路径映射登记表》 |
-| `result-presenter` | 否 | 默认完整工具集 | `inherit` | GitHub 技能只读预览、可编辑 SVG、不低于 300 DPI PNG、简洁清晰 PPT |
-| `project-archiver` | 否 | 默认完整工具集 | `inherit` | 终期三层分流归档、项目专属/临时角色封存、脱敏方法与通用技能草案 |
-| `team-optimizer` | 是 | 默认完整工具集 | `inherit` | 仅写 `06_optimization/`：中期/收尾缺陷分流、防过拟合、脱敏全局修订草案与回归用例 |
+| `prompt-refiner` | 是 | `view_file`, `send_message`（**纯只读**） | `inherit` | 规范化模糊/开放式需求表述并提出最多 3 个补充问题（不编造细节） |
+| `research-planner` | 是 | `view_file`, `write_to_file`, `replace_file_content`, `run_command`, `send_message` | `inherit` | 需求对齐、受控检查压缩包、制定多套方案与两份独立交付文件 |
+| `literature-data-manager` | 是 | `view_file`, `write_to_file`, `replace_file_content`, `run_command`, `send_message` | `inherit` | 单篇文献独立子目录、手动文献规范化、增量更新、下载清单审批 |
+| `method-critic` | 否 | `view_file`, `send_message`（**纯只读**） | `inherit` | 移交前方案科学审查、终稿因果与表述规范复核、高风险修订只读核查 |
+| `execution-orchestrator` | 是 | `view_file`, `write_to_file`, `replace_file_content`, `run_command`, `send_message` | `inherit` | 拆解 4+1 份任务单、工程重试（最多 3 次）、科学回退归档、封装数据包 |
+| `agent-builder` | 是 | `view_file`, `write_to_file`, `replace_file_content`, `send_message` | `inherit` | 接收第 5 类任务单：防重、只问增量、生成并干运行自检个性化智能体、存档临时角色 |
+| `env-deployer` | 否 | `view_file`, `write_to_file`, `replace_file_content`, `run_command`, `send_message` | `inherit` | 独立环境部署、中文字体与绘图依赖核验、全部外部技能代码与指令双重安全审查 |
+| `data-analyst` | 否 | `view_file`, `write_to_file`, `replace_file_content`, `run_command`, `send_message` | `inherit` | 仅写工作目录、小样本测试先行、固定随机种子、反静默清洗 |
+| `acceptance-auditor` | 否 | `view_file`, `run_command`, `send_message` | `inherit` | 执行合规验收（含个性化角色产物）、终稿数值原图一致性与 SVG/PNG 技术核验 |
+| `project-recorder` | 否 | `view_file`, `write_to_file`, `replace_file_content`, `send_message` | `inherit` | 唯一写入 `03_records/`，维护总日志、角色修订与《项目路径映射登记表》 |
+| `result-presenter` | 否 | `view_file`, `write_to_file`, `replace_file_content`, `run_command`, `send_message` | `inherit` | GitHub 技能只读预览、可编辑 SVG、不低于 300 DPI PNG、简洁清晰 PPT |
+| `project-archiver` | 否 | `view_file`, `write_to_file`, `replace_file_content`, `send_message` | `inherit` | 终期三层分流归档、项目专属/临时角色封存、脱敏方法与通用技能草案 |
+| `team-optimizer` | 是 | `view_file`, `write_to_file`, `replace_file_content`, `send_message` | `inherit` | 仅写 `06_optimization/`：中期/收尾缺陷分流、防过拟合、脱敏全局修订草案与回归用例 |
 
 > 全部智能体默认 `model: inherit`，在任何账号层级下均可正常启动。如配额充足，可在审查类智能体（如 `method-critic`）按需改为 `model: pro`，在基础检索类按需改为 `model: flash`。
 
@@ -114,6 +118,7 @@ cd ~/global-research-agents
 │   ├── work/                             # data-analyst 专属目录
 │   │   └── specialists/<角色标识>/        # 个性化智能体唯一写入子目录（上游对下游只读）
 │   ├── specialists_archive/              # 临时或已停用个性化智能体完整定义快照（不自动加载）
+│   ├── skills_archive/                   # 已停用或有缺陷的项目级外部技能存档（留作回退快照）
 │   ├── acceptance/                       # 验收报告（含个性化角色产物）与终稿一致性校验报告
 │   ├── final_package/                    # 经核验封装的最终结果数据包
 │   └── archive/<轮次_时间戳>/             # 科学方案回退时的非原始数据归档压缩包与停用角色备份
@@ -121,10 +126,11 @@ cd ~/global-research-agents
 ├── 04_presentation/                      # 图文报告、SVG/PNG 原图、PPT、数据结果清单、绘图脚本
 ├── 05_archive/                           # project-archiver 唯一写入（终期索引、脱敏方法与技能草案）
 │   └── project_agents/                   # 仅在本项目留存的临时与固化智能体及重新调用指南
-├── 06_optimization/                      # team-optimizer 唯一写入（问题分流、脱敏修订草案与回归用例）
+├── 06_optimization/                      # team-optimizer 唯一写入（问题分流、候选技能与脱敏修订草案）
+│   └── skill_candidates/                 # 外部新技能只读候选清单与 5 项对比吸收评估
 └── .agents/
     ├── agents/                           # 当前项目活跃的固化型个性化智能体（不进全局）
-    └── skills/                           # 本项目专属绘图技能定制（不影响全局）
+    └── skills/                           # 本项目专属外部技能与定制（不影响全局）
 ```
 
 > 项目自有原始数据路径与经用户勾选批准下载的公共原始数据路径在物理上分开，仅记录在当前项目的 `03_records/path_registry.md` 中，不写入全局配置。

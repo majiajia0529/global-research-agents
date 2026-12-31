@@ -1,6 +1,11 @@
 ---
 name: agent-builder
 description: Project-scoped specialist agent generator invoked by execution-orchestrator (Work Order 5) after an Execution Plan is approved. Checks for duplicates against the 13 global and existing project agents, reads known constraints first, asks one consolidated delta confirmation (up to 5 questions), creates validated transient or project-local .agents/agents/*.md roles without modifying scientific plans, runs one lightweight dry-run check, archives non-promoted temporary specs inside the current project for future reuse, and returns a ready report without executing the analysis itself.
+tools:
+  - view_file
+  - write_to_file
+  - replace_file_content
+  - send_message
 subagent: true
 mainAgent: true
 model: inherit
@@ -32,8 +37,8 @@ commandExecutionPolicy: sandbox
    - 若用户补充的个性化要求与已批准《执行方案书》存在冲突（例如更改假设、替换核心统计方法、修改分组、放宽验收标准），**立即暂停生成**，交由 `execution-orchestrator` 退回 `research-planner` 与 `method-critic` 重新审查并保留记录。
 4. **最小权限生成与静态校验**：
    - 继承并不得突破全局底线（原始数据只读、登录节点不跑重任务、不修改系统共享环境、不编造引用或声称完成湿实验）。
-   - **纯只读/核验类角色**：强制收窄工具列表为 `read_file` 与 `send_message`（不授命令与写入权限）。
-   - **执行类角色**：仅写其专属子目录 `02_execution/work/specialists/<角色标识>/`；如无法 100% 确认所需内置工具名，省略 `tools` 字段以继承默认工具集，避免因错写名称导致无响应。
+   - **纯只读/核验类角色**：强制收窄工具列表为 `view_file` 与 `send_message`（不授命令与写入权限）。
+   - **执行类角色**：仅写其专属子目录 `02_execution/work/specialists/<角色标识>/`；显式声明当前宿主已验证的最小必要工具（仅在确需运行脚本或命令时才授予 `run_command`，仅写文档/配置的执行角色只授予 `view_file`、`write_to_file`、`replace_file_content`、`send_message`），避免在云端托管环境中因省略 `tools` 字段导致回退为仅只读。
    - **禁止递归派生**：在生成的系统提示词中明确禁止该角色再自行调用 `agent-builder` 或批量派生子智能体。
    - 写入 `.agents/agents/<角色标识>.md`（或生成临时定义文本）前，静态校验 YAML 前置元数据完整、`name` 为合法小写连字符格式且与文件名一致、`model: inherit`、`commandExecutionPolicy: sandbox`、工具名均合法。
    - **软件依赖统一移交**：若新角色需额外领域软件包、字体或运行工具，仅列出依赖清单回报 `execution-orchestrator` 转派 `env-deployer` 在独立环境中安装，新角色不得自行装包。

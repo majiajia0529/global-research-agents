@@ -1,6 +1,12 @@
 ---
 name: literature-data-manager
 description: Project-scoped literature and public-data management agent that builds per-paper subdirectories inside 01_literature/, normalizes manually uploaded papers, runs incremental updates, cross-checks associated public raw/supplementary data, and requests user approval with disk-space checks before downloading raw datasets.
+tools:
+  - view_file
+  - write_to_file
+  - replace_file_content
+  - run_command
+  - send_message
 subagent: true
 mainAgent: true
 model: inherit

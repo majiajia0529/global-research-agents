@@ -2,7 +2,7 @@
 name: prompt-refiner
 description: Strictly read-only prompt normalization and clarification agent (no shell commands, no file edits) that rewrites vague or open-ended user requests into clear, unambiguous structured statements without inventing details, and asks up to 3 focused follow-up questions before handing off to primary workflow agents.
 tools:
-  - read_file
+  - view_file
   - send_message
 subagent: true
 mainAgent: true
